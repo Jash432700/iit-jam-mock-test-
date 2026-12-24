@@ -1,0 +1,121 @@
+pair_id,question_id_a,question_id_b,year_a,year_b,topic_a,topic_b,concept_similarity,formula_similarity,structural_similarity,text_similarity,overall_similarity,shared_concepts,confidence_score,methodology
+SIM-0161,JAM-2019-Q54,JAM-2025-Q54,2019,2025,calculus,calculus,1,1,1,1,1,triple integral; volume,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0295,JAM-2018-Q08,JAM-2026-Q08,2018,2026,abstract_algebra,abstract_algebra,1,1,1,1,1,cyclic group; element order,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0312,JAM-2019-Q45,JAM-2025-Q45,2019,2025,abstract_algebra,abstract_algebra,1,1,1,1,1,symmetric group; element order,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0779,JAM-2019-Q21,JAM-2025-Q21,2019,2025,calculus,calculus,1,1,1,1,1,double integral; polar coordinates,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0854,JAM-2019-Q56,JAM-2025-Q55,2019,2025,differential_equations,differential_equations,1,1,1,1,1,second order ode; ivp,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1191,JAM-2018-Q43,JAM-2026-Q43,2018,2026,linear_algebra,linear_algebra,1,1,1,1,1,matrix rank,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1392,JAM-2019-Q59,JAM-2025-Q56,2019,2025,differential_equations,differential_equations,1,1,1,1,1,orthogonal trajectory,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1554,JAM-2019-Q41,JAM-2025-Q41,2019,2025,real_analysis,real_analysis,1,1,1,1,1,sequence limit,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1626,JAM-2018-Q44,JAM-2026-Q44,2018,2026,linear_algebra,linear_algebra,1,1,1,1,1,determinant,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1633,JAM-2019-Q44,JAM-2025-Q44,2019,2025,linear_algebra,linear_algebra,1,1,1,1,1,determinant,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1667,JAM-2019-Q05,JAM-2025-Q05,2019,2025,calculus,calculus,1,1,1,1,1,limit; lhopital rule,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1701,JAM-2017-Q58,JAM-2018-Q57,2017,2018,abstract_algebra,abstract_algebra,1,1,1,1,1,homomorphism; cyclic group,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1712,JAM-2019-Q57,JAM-2025-Q57,2019,2025,abstract_algebra,abstract_algebra,1,1,1,1,1,homomorphism; cyclic group,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1775,JAM-2019-Q13,JAM-2025-Q13,2019,2025,real_analysis,real_analysis,1,1,1,1,1,riemann sum; integral limit,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1783,JAM-2019-Q51,JAM-2025-Q51,2019,2025,real_analysis,real_analysis,1,1,1,1,1,riemann sum; integral limit,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1890,JAM-2017-Q18,JAM-2026-Q18,2017,2026,linear_algebra,linear_algebra,1,1,1,1,1,consistency; augmented matrix,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1954,JAM-2019-Q42,JAM-2025-Q42,2019,2025,calculus,calculus,1,1,1,1,1,definite integral,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1497,JAM-2018-Q40,JAM-2026-Q36,2018,2026,real_analysis,real_analysis,1,1,1,0.875,0.981,compact set; connected set,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1157,JAM-2014-Q03,JAM-2025-Q03,2014,2025,linear_algebra,linear_algebra,1,1,1,0.833,0.975,determinant; matrix rank,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1550,JAM-2018-Q41,JAM-2026-Q41,2018,2026,real_analysis,real_analysis,1,1,1,0.833,0.975,sequence limit,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0660,JAM-2019-Q02,JAM-2025-Q02,2019,2025,real_analysis,real_analysis,1,1,1,0.8,0.97,series convergence; comparison test,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1102,JAM-2018-Q34,JAM-2026-Q34,2018,2026,linear_algebra,linear_algebra,1,1,1,0.778,0.967,eigenvalue; diagonalization,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0799,JAM-2014-Q29,JAM-2025-Q27,2014,2025,differential_equations,differential_equations,1,1,0.999,0.778,0.966,particular integral; second order ode,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0913,JAM-2018-Q07,JAM-2026-Q07,2018,2026,differential_equations,differential_equations,1,1,1,0.75,0.963,linear ode; ivp,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1133,JAM-2017-Q31,JAM-2026-Q31,2017,2026,real_analysis,real_analysis,1,1,1,0.75,0.963,uniform continuity; differentiability,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0458,JAM-2019-Q49,JAM-2025-Q49,2019,2025,linear_algebra,linear_algebra,1,1,0.999,0.75,0.962,subspace dimension,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1453,JAM-2016-Q12,JAM-2019-Q15,2016,2019,real_analysis,real_analysis,1,1,0.999,0.75,0.962,monotonic sequence; recurrence,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1915,JAM-2017-Q39,JAM-2026-Q39,2017,2026,abstract_algebra,abstract_algebra,1,1,1,0.727,0.959,homomorphism; isomorphism,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0023,JAM-2018-Q14,JAM-2026-Q14,2018,2026,real_analysis,real_analysis,1,1,1,0.714,0.957,rolle theorem; mvt,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0513,JAM-2017-Q11,JAM-2026-Q11,2017,2026,real_analysis,real_analysis,1,1,1,0.714,0.957,radius of convergence; power series,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0920,JAM-2019-Q37,JAM-2025-Q37,2019,2025,differential_equations,differential_equations,1,1,1,0.714,0.957,ivp; uniqueness,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0959,JAM-2014-Q30,JAM-2025-Q28,2014,2025,differential_equations,differential_equations,1,1,1,0.714,0.957,cauchy euler; wronskian,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1009,JAM-2017-Q25,JAM-2018-Q25,2017,2018,calculus,calculus,1,1,1,0.714,0.957,stokes theorem; curl,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1894,JAM-2019-Q18,JAM-2025-Q18,2019,2025,linear_algebra,linear_algebra,1,1,1,0.714,0.957,consistency; augmented matrix,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0714,JAM-2018-Q23,JAM-2026-Q23,2018,2026,calculus,calculus,1,1,1,0.667,0.95,critical points; saddle point,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1166,JAM-2015-Q43,JAM-2025-Q43,2015,2025,linear_algebra,linear_algebra,1,1,0.999,0.667,0.95,matrix rank,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1184,JAM-2018-Q03,JAM-2026-Q03,2018,2026,linear_algebra,linear_algebra,1,1,1,0.667,0.95,determinant; matrix rank,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1416,JAM-2016-Q48,JAM-2017-Q47,2016,2017,real_analysis,real_analysis,1,1,0.999,0.667,0.95,series sum,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1668,JAM-2019-Q05,JAM-2026-Q05,2019,2026,calculus,calculus,1,1,1,0.667,0.95,limit; lhopital rule,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1671,JAM-2025-Q05,JAM-2026-Q05,2025,2026,calculus,calculus,1,1,1,0.667,0.95,limit; lhopital rule,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1785,JAM-2019-Q51,JAM-2026-Q51,2019,2026,real_analysis,real_analysis,1,1,0.999,0.667,0.95,riemann sum; integral limit,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1804,JAM-2025-Q51,JAM-2026-Q51,2025,2026,real_analysis,real_analysis,1,1,0.999,0.667,0.95,riemann sum; integral limit,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1927,JAM-2019-Q32,JAM-2025-Q32,2019,2025,real_analysis,real_analysis,1,1,1,0.667,0.95,alternating series; absolute convergence,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0433,JAM-2018-Q04,JAM-2026-Q04,2018,2026,linear_algebra,linear_algebra,1,1,1,0.625,0.944,subspace dimension; basis,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0469,JAM-2025-Q04,JAM-2026-Q04,2025,2026,linear_algebra,linear_algebra,1,1,1,0.625,0.944,subspace dimension; basis,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0710,JAM-2017-Q23,JAM-2026-Q23,2017,2026,calculus,calculus,1,1,1,0.625,0.944,critical points; saddle point,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0757,JAM-2014-Q21,JAM-2019-Q21,2014,2019,calculus,calculus,1,1,1,0.625,0.944,double integral; polar coordinates,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0761,JAM-2014-Q21,JAM-2025-Q21,2014,2025,calculus,calculus,1,1,1,0.625,0.944,double integral; polar coordinates,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1043,JAM-2017-Q26,JAM-2018-Q26,2017,2018,calculus,calculus,1,1,1,0.625,0.944,gauss divergence theorem; surface integral,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0531,JAM-2019-Q52,JAM-2025-Q52,2019,2025,real_analysis,real_analysis,1,1,1,0.6,0.94,radius of convergence,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1466,JAM-2019-Q15,JAM-2026-Q15,2019,2026,real_analysis,real_analysis,1,1,1,0.6,0.94,monotonic sequence; recurrence,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1914,JAM-2017-Q39,JAM-2025-Q39,2017,2025,abstract_algebra,abstract_algebra,1,1,1,0.6,0.94,homomorphism; isomorphism,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0698,JAM-2015-Q23,JAM-2025-Q23,2015,2025,calculus,calculus,1,0.833,0.999,0.875,0.939,saddle point; critical points,0.94,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0509,JAM-2016-Q49,JAM-2026-Q52,2016,2026,real_analysis,real_analysis,1,1,0.966,0.625,0.937,radius of convergence,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0451,JAM-2019-Q33,JAM-2025-Q33,2019,2025,linear_algebra,linear_algebra,1,1,1,0.571,0.936,subspace dimension; linear independence,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0780,JAM-2019-Q21,JAM-2026-Q21,2019,2026,calculus,calculus,1,1,1,0.571,0.936,double integral; polar coordinates,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0790,JAM-2025-Q21,JAM-2026-Q21,2025,2026,calculus,calculus,1,1,1,0.571,0.936,double integral; polar coordinates,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0990,JAM-2025-Q28,JAM-2026-Q28,2025,2026,differential_equations,differential_equations,1,1,1,0.571,0.936,cauchy euler; wronskian,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1010,JAM-2017-Q25,JAM-2019-Q25,2017,2019,calculus,calculus,1,1,1,0.571,0.936,stokes theorem; curl,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1011,JAM-2018-Q25,JAM-2019-Q25,2018,2019,calculus,calculus,1,1,1,0.571,0.936,stokes theorem; curl,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1481,JAM-2015-Q40,JAM-2025-Q36,2015,2025,real_analysis,real_analysis,1,1,0.999,0.571,0.936,compact set; connected set,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1705,JAM-2017-Q58,JAM-2026-Q57,2017,2026,abstract_algebra,abstract_algebra,1,1,1,0.571,0.936,homomorphism; cyclic group,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1710,JAM-2018-Q57,JAM-2026-Q57,2018,2026,abstract_algebra,abstract_algebra,1,1,1,0.571,0.936,homomorphism; cyclic group,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1885,JAM-2017-Q18,JAM-2019-Q18,2017,2019,linear_algebra,linear_algebra,1,1,1,0.571,0.936,consistency; augmented matrix,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1895,JAM-2019-Q18,JAM-2026-Q18,2019,2026,linear_algebra,linear_algebra,1,1,1,0.571,0.936,consistency; augmented matrix,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0287,JAM-2017-Q08,JAM-2018-Q08,2017,2018,abstract_algebra,abstract_algebra,1,1,1,0.556,0.933,cyclic group; element order,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0291,JAM-2017-Q08,JAM-2026-Q08,2017,2026,abstract_algebra,abstract_algebra,1,1,1,0.556,0.933,cyclic group; element order,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1387,JAM-2018-Q59,JAM-2026-Q56,2018,2026,differential_equations,differential_equations,1,1,1,0.556,0.933,orthogonal trajectory,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1777,JAM-2019-Q13,JAM-2026-Q13,2019,2026,real_analysis,real_analysis,1,1,1,0.556,0.933,riemann sum; integral limit,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1801,JAM-2025-Q13,JAM-2026-Q13,2025,2026,real_analysis,real_analysis,1,1,1,0.556,0.933,riemann sum; integral limit,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0633,JAM-2017-Q36,JAM-2018-Q36,2017,2018,calculus,calculus,1,1,1,0.545,0.932,conservative field; curl,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0224,JAM-2025-Q29,JAM-2026-Q29,2025,2026,differential_equations,differential_equations,1,1,1,0.5,0.925,exact ode; integrating factor,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0431,JAM-2018-Q04,JAM-2025-Q04,2018,2025,linear_algebra,linear_algebra,1,1,1,0.5,0.925,subspace dimension; basis,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0622,JAM-2018-Q58,JAM-2019-Q58,2018,2019,calculus,calculus,1,1,1,0.5,0.925,line integral; green theorem,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0656,JAM-2017-Q02,JAM-2018-Q02,2017,2018,real_analysis,real_analysis,1,1,1,0.5,0.925,series convergence; ratio test,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0677,JAM-2017-Q13,JAM-2018-Q13,2017,2018,real_analysis,real_analysis,1,1,1,0.5,0.925,riemann integral; fundamental theorem,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0818,JAM-2016-Q54,JAM-2018-Q56,2016,2018,differential_equations,differential_equations,1,1,0.999,0.5,0.925,second order ode; ivp,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1176,JAM-2017-Q03,JAM-2018-Q03,2017,2018,linear_algebra,linear_algebra,1,1,1,0.5,0.925,determinant; matrix rank,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1180,JAM-2017-Q03,JAM-2026-Q03,2017,2026,linear_algebra,linear_algebra,1,1,1,0.5,0.925,determinant; matrix rank,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1249,JAM-2019-Q46,JAM-2025-Q46,2019,2025,calculus,calculus,1,1,1,0.5,0.925,double integral,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1280,JAM-2019-Q53,JAM-2025-Q53,2019,2025,linear_algebra,linear_algebra,1,1,1,0.5,0.925,eigenvalue; matrix trace,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1325,JAM-2018-Q09,JAM-2025-Q09,2018,2025,abstract_algebra,abstract_algebra,1,1,1,0.5,0.925,symmetric group; cycle decomposition,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1326,JAM-2018-Q09,JAM-2026-Q09,2018,2026,abstract_algebra,abstract_algebra,1,1,1,0.5,0.925,symmetric group; cycle decomposition,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1452,JAM-2016-Q12,JAM-2018-Q15,2016,2018,real_analysis,real_analysis,1,1,0.999,0.5,0.925,monotonic sequence; recurrence,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1456,JAM-2016-Q12,JAM-2025-Q15,2016,2025,real_analysis,real_analysis,1,1,0.999,0.5,0.925,monotonic sequence; recurrence,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1457,JAM-2016-Q12,JAM-2026-Q15,2016,2026,real_analysis,real_analysis,1,1,0.999,0.5,0.925,monotonic sequence; recurrence,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1475,JAM-2017-Q19,JAM-2026-Q19,2017,2026,linear_algebra,linear_algebra,1,1,1,0.5,0.925,orthogonal matrix; symmetric matrix,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1500,JAM-2019-Q40,JAM-2026-Q36,2019,2026,real_analysis,real_analysis,1,1,1,0.5,0.925,compact set; connected set,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1582,JAM-2015-Q42,JAM-2019-Q44,2015,2019,linear_algebra,linear_algebra,1,1,1,0.5,0.925,determinant,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1587,JAM-2015-Q42,JAM-2025-Q44,2015,2025,linear_algebra,linear_algebra,1,1,1,0.5,0.925,determinant,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1858,JAM-2014-Q17,JAM-2025-Q17,2014,2025,linear_algebra,linear_algebra,1,1,1,0.5,0.925,rank nullity; kernel,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1875,JAM-2019-Q17,JAM-2026-Q17,2019,2026,linear_algebra,linear_algebra,1,1,1,0.5,0.925,rank nullity; kernel,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1921,JAM-2025-Q39,JAM-2026-Q39,2025,2026,abstract_algebra,abstract_algebra,1,1,1,0.5,0.925,homomorphism; isomorphism,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1946,JAM-2018-Q42,JAM-2019-Q42,2018,2019,calculus,calculus,1,1,1,0.5,0.925,definite integral,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1949,JAM-2018-Q42,JAM-2025-Q42,2018,2025,calculus,calculus,1,1,1,0.5,0.925,definite integral,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0240,JAM-2016-Q56,JAM-2025-Q50,2016,2025,calculus,calculus,1,1,0.991,0.5,0.923,directional derivative; gradient,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1762,JAM-2017-Q51,JAM-2026-Q51,2017,2026,real_analysis,real_analysis,1,0.857,1,0.714,0.921,riemann sum; integral limit,0.94,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0071,JAM-2018-Q35,JAM-2026-Q35,2018,2026,calculus,calculus,1,1,1,0.455,0.918,partial derivatives; differentiability 2d,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0146,JAM-2018-Q54,JAM-2019-Q54,2018,2019,calculus,calculus,1,1,1,0.444,0.917,triple integral; volume,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0150,JAM-2018-Q54,JAM-2025-Q54,2018,2025,calculus,calculus,1,1,1,0.444,0.917,triple integral; volume,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0527,JAM-2018-Q52,JAM-2025-Q52,2018,2025,real_analysis,real_analysis,1,1,1,0.444,0.917,radius of convergence,0.85,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0706,JAM-2017-Q23,JAM-2018-Q23,2017,2018,calculus,calculus,1,1,1,0.444,0.917,critical points; saddle point,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0775,JAM-2018-Q21,JAM-2026-Q21,2018,2026,calculus,calculus,1,1,1,0.444,0.917,double integral; polar coordinates,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0847,JAM-2019-Q27,JAM-2025-Q27,2019,2025,differential_equations,differential_equations,1,0.667,1,1,0.917,second order ode; particular integral,0.91,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0960,JAM-2014-Q30,JAM-2026-Q28,2014,2026,differential_equations,differential_equations,1,1,1,0.444,0.917,cauchy euler; wronskian,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1051,JAM-2018-Q55,JAM-2019-Q55,2018,2019,calculus,calculus,1,1,1,0.444,0.917,surface integral; gauss divergence theorem,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1128,JAM-2017-Q12,JAM-2026-Q12,2017,2026,real_analysis,real_analysis,1,1,1,0.444,0.917,uniform continuity; lipschitz,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1153,JAM-2014-Q03,JAM-2017-Q03,2014,2017,linear_algebra,linear_algebra,1,1,1,0.444,0.917,determinant; matrix rank,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1494,JAM-2018-Q40,JAM-2019-Q40,2018,2019,real_analysis,real_analysis,1,1,1,0.444,0.917,compact set; connected set,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1647,JAM-2014-Q05,JAM-2019-Q05,2014,2019,calculus,calculus,1,1,1,0.444,0.917,limit; lhopital rule,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1649,JAM-2014-Q05,JAM-2025-Q05,2014,2025,calculus,calculus,1,1,1,0.444,0.917,limit; lhopital rule,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1889,JAM-2017-Q18,JAM-2025-Q18,2017,2025,linear_algebra,linear_algebra,1,1,1,0.444,0.917,consistency; augmented matrix,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-1905,JAM-2025-Q18,JAM-2026-Q18,2025,2026,linear_algebra,linear_algebra,1,1,1,0.444,0.917,consistency; augmented matrix,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0024,JAM-2019-Q14,JAM-2025-Q14,2019,2025,real_analysis,real_analysis,1,1,0.999,0.444,0.916,mvt; rolle theorem,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0077,JAM-2019-Q35,JAM-2026-Q35,2019,2026,calculus,calculus,1,1,0.999,0.444,0.916,partial derivatives; differentiability 2d,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0088,JAM-2025-Q06,JAM-2026-Q06,2025,2026,calculus,calculus,1,1,1,0.429,0.914,partial derivatives; directional derivative,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0661,JAM-2019-Q02,JAM-2026-Q02,2019,2026,real_analysis,real_analysis,1,1,1,0.429,0.914,series convergence; comparison test,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0711,JAM-2018-Q23,JAM-2019-Q23,2018,2019,calculus,calculus,1,1,1,0.429,0.914,critical points; saddle point,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0717,JAM-2019-Q23,JAM-2026-Q23,2019,2026,calculus,calculus,1,1,1,0.429,0.914,critical points; saddle point,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard
+SIM-0819,JAM-2016-Q54,JAM-2019-Q56,2016,2019,differential_equations,differential_equations,1,1,0.999,0.429,0.914,second order ode; ivp,0.97,0.40 Concept + 0.25 Formula + 0.20 Structural + 0.15 Text Jaccard

@@ -1,0 +1,8 @@
+{
+  "name": "Remix MathForge AI — IIT JAM Mathematics CBT",
+  "description": "IIT JAM 2027 Mathematics (MA) mock test generation, dual-pass mathematical verification, realistic CBT examination interface, performance analytics, and admin control platform built directly on historical 2012-2026 datasets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
