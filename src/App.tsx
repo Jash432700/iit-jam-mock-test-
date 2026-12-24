@@ -15,14 +15,19 @@ import { AdminConsole } from './components/AdminConsole.tsx';
 import { PrintablePaperView } from './components/PrintablePaperView.tsx';
 
 export default function App() {
+  const initialParams =
+    typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const initialPrintPaperId = initialParams?.get('print')?.trim() || '';
+  const initialPrintSolutions = initialParams?.get('solutions') !== '0';
+
   const [bootstrap, setBootstrap] = useState<AppBootstrap | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const [view, setView] = useState<AppView>('hub');
+  const [view, setView] = useState<AppView>(initialPrintPaperId ? 'print' : 'hub');
   const [selectedPaper, setSelectedPaper] = useState<MockPaperSummary | null>(null);
   const [adminPaperId, setAdminPaperId] = useState<string>('MOCK-01');
-  const [printPaperId, setPrintPaperId] = useState<string>('MOCK-01');
+  const [printPaperId, setPrintPaperId] = useState<string>(initialPrintPaperId || 'MOCK-01');
   const [printReturnView, setPrintReturnView] = useState<AppView>('hub');
 
   // Active CBT exam state
@@ -206,7 +211,16 @@ export default function App() {
     return (
       <PrintablePaperView
         paperId={printPaperId}
-        onBack={() => setView(printReturnView)}
+        initialIncludeSolutions={initialPrintSolutions}
+        onBack={() => {
+          if (typeof window !== 'undefined' && window.location.search.includes('print=')) {
+            const url = new URL(window.location.href);
+            url.searchParams.delete('print');
+            url.searchParams.delete('solutions');
+            window.history.replaceState({}, '', url.pathname + url.search);
+          }
+          setView(printReturnView);
+        }}
       />
     );
   }

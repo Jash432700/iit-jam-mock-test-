@@ -107,7 +107,8 @@
     page-break-after: avoid;
   }
 
-  .katex-display {
-    overflow: visible;
+  .katex-display,
+  .overflow-x-auto {
+    overflow: visible !important;
   }
 }

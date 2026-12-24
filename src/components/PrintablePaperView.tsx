@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Printer } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, Download, ExternalLink, Printer } from 'lucide-react';
 import type { GeneratedQuestion, MockPaperSummary } from '../shared/types.ts';
 import { TOPIC_MAP } from '../shared/syllabus.ts';
 import { MathText } from './MathText.tsx';
 
 interface PrintablePaperViewProps {
   paperId: string;
+  initialIncludeSolutions?: boolean;
   onBack: () => void;
 }
 
@@ -23,12 +24,47 @@ function formatAnswer(q: GeneratedQuestion): string {
   return '—';
 }
 
-export const PrintablePaperView: React.FC<PrintablePaperViewProps> = ({ paperId, onBack }) => {
+function collectDocumentStyles(): string {
+  const origin = window.location.origin;
+  const chunks: string[] = [];
+  for (const sheet of Array.from(document.styleSheets)) {
+    try {
+      const rules = Array.from(sheet.cssRules || []);
+      const text = rules
+        .map((r) => r.cssText)
+        .join('\n')
+        // Make relative asset/font URLs resolve cleanly if opened locally
+        .replace(/url\((['"]?)\/(?!\/)/g, `url($1${origin}/`);
+      if (text) chunks.push(text);
+    } catch {
+      // Cross-origin stylesheets (e.g., Google Fonts) are linked directly in <head>
+    }
+  }
+  return chunks.join('\n');
+}
+
+function escapeHtmlTitle(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+export const PrintablePaperView: React.FC<PrintablePaperViewProps> = ({
+  paperId,
+  initialIncludeSolutions = true,
+  onBack,
+}) => {
   const [paper, setPaper] = useState<MockPaperSummary | null>(null);
   const [questions, setQuestions] = useState<GeneratedQuestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [includeSolutions, setIncludeSolutions] = useState(true);
+  const [includeSolutions, setIncludeSolutions] = useState(initialIncludeSolutions);
+  const [printBlockedNotice, setPrintBlockedNotice] = useState(false);
+
+  const articleRef = useRef<HTMLElement | null>(null);
+  const isInIframe = typeof window !== 'undefined' && window.self !== window.top;
 
   useEffect(() => {
     let active = true;
@@ -56,6 +92,90 @@ export const PrintablePaperView: React.FC<PrintablePaperViewProps> = ({ paperId,
       active = false;
     };
   }, [paperId]);
+
+  const handleTriggerPrint = () => {
+    setPrintBlockedNotice(false);
+    let beforePrintFired = false;
+    const onBeforePrint = () => {
+      beforePrintFired = true;
+    };
+    window.addEventListener('beforeprint', onBeforePrint, { once: true });
+
+    try {
+      window.print();
+    } catch {
+      setPrintBlockedNotice(true);
+    }
+
+    window.setTimeout(() => {
+      window.removeEventListener('beforeprint', onBeforePrint);
+      if (!beforePrintFired && isInIframe) {
+        setPrintBlockedNotice(true);
+      }
+    }, 350);
+  };
+
+  const handleDownloadPrintableHtml = () => {
+    if (!articleRef.current || !paper) return;
+    const title = `${paper.code}: ${paper.title} — MathForge AI`;
+    const styles = collectDocumentStyles();
+    const articleHtml = articleRef.current.outerHTML;
+
+    const fullHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtmlTitle(title)}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous" />
+  <style>
+${styles}
+    body { background: #F4F6F9; margin: 0; padding: 0; }
+    .export-toolbar {
+      position: sticky; top: 0; z-index: 20; background: #fff;
+      border-bottom: 1px solid #D5DCE4; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-family: "Public Sans", system-ui, sans-serif;
+    }
+    .export-btn {
+      background: #1D4ED8; color: #fff; border: 0; border-radius: 4px;
+      padding: 8px 16px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .export-btn:hover { background: #1E40AF; }
+    .export-wrap { max-width: 900px; margin: 24px auto; padding: 0 24px; }
+    @media print {
+      .export-toolbar { display: none !important; }
+      .export-wrap { max-width: none; margin: 0; padding: 0; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="export-toolbar">
+    <div style="font-size:12px;color:#4B5563;">
+      <strong style="color:#111827;">${escapeHtmlTitle(paper.code)}</strong> · ${escapeHtmlTitle(paper.title)}
+    </div>
+    <button type="button" class="export-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <main class="export-wrap">
+    ${articleHtml}
+  </main>
+</body>
+</html>`;
+
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${paper.code}-${includeSolutions ? 'with-solutions' : 'questions-only'}.html`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const newTabPrintHref = `?print=${encodeURIComponent(paperId)}&solutions=${includeSolutions ? '1' : '0'}`;
 
   const sections: Array<{
     code: 'A' | 'B' | 'C';
@@ -107,8 +227,8 @@ export const PrintablePaperView: React.FC<PrintablePaperViewProps> = ({ paperId,
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <label className="inline-flex items-center gap-2 text-xs font-medium text-[#111827] cursor-pointer select-none">
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-[#111827] cursor-pointer select-none mr-1">
             <input
               type="checkbox"
               checked={includeSolutions}
@@ -121,7 +241,31 @@ export const PrintablePaperView: React.FC<PrintablePaperViewProps> = ({ paperId,
           <button
             type="button"
             disabled={loading || questions.length === 0}
-            onClick={() => window.print()}
+            onClick={handleDownloadPrintableHtml}
+            title="Download a self-contained printable HTML file to open and Save as PDF in any browser"
+            className="px-3 py-2 text-xs font-semibold text-[#111827] bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] disabled:opacity-40 rounded inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Download Booklet (.html)
+          </button>
+
+          {isInIframe && !loading && questions.length > 0 && (
+            <a
+              href={newTabPrintHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open outside the embedded preview frame so native Print / Save as PDF works directly"
+              className="px-3 py-2 text-xs font-semibold text-[#1D4ED8] bg-white border border-[#1D4ED8] hover:bg-[#EFF6FF] rounded inline-flex items-center gap-1.5"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              Open in New Tab
+            </a>
+          )}
+
+          <button
+            type="button"
+            disabled={loading || questions.length === 0}
+            onClick={handleTriggerPrint}
             className="px-4 py-2 text-xs font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:bg-[#E5E7EB] disabled:text-[#64748B] rounded inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
           >
             <Printer className="w-3.5 h-3.5" />
@@ -129,6 +273,37 @@ export const PrintablePaperView: React.FC<PrintablePaperViewProps> = ({ paperId,
           </button>
         </div>
       </div>
+
+      {printBlockedNotice && (
+        <div className="print:hidden max-w-[900px] mx-auto px-6 pt-4">
+          <div className="bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E] rounded-md px-4 py-3 text-xs flex flex-wrap items-center justify-between gap-3">
+            <span>
+              Your browser blocked <code className="font-mono">window.print()</code> inside the embedded preview frame. Use{' '}
+              <strong>Open in New Tab</strong> (then click Print / Save as PDF) or click{' '}
+              <strong>Download Booklet (.html)</strong> to print or save as PDF locally.
+            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={newTabPrintHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 font-semibold text-white bg-[#1D4ED8] hover:bg-[#1E40AF] rounded inline-flex items-center gap-1"
+              >
+                <ExternalLink className="w-3 h-3" />
+                Open in New Tab
+              </a>
+              <button
+                type="button"
+                onClick={handleDownloadPrintableHtml}
+                className="px-3 py-1.5 font-semibold text-[#111827] bg-white border border-[#CBD5E1] hover:bg-[#F8FAFC] rounded inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Download className="w-3 h-3" />
+                Download Booklet
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="max-w-[900px] mx-auto px-6 py-8 print:max-w-none print:px-0 print:py-0">
         {loading && (
@@ -153,7 +328,10 @@ export const PrintablePaperView: React.FC<PrintablePaperViewProps> = ({ paperId,
         )}
 
         {!loading && !error && paper && questions.length > 0 && (
-          <article className="bg-white border border-[#D5DCE4] print:border-0 rounded-md p-8 print:p-0 space-y-7 text-[#111827]">
+          <article
+            ref={articleRef}
+            className="bg-white border border-[#D5DCE4] print:border-0 rounded-md p-8 print:p-0 space-y-7 text-[#111827]"
+          >
             {/* Official Question Paper Header */}
             <header className="border-b-2 border-[#111827] pb-4 space-y-2">
               <div className="flex items-start justify-between gap-4">
@@ -224,7 +402,9 @@ export const PrintablePaperView: React.FC<PrintablePaperViewProps> = ({ paperId,
                           </div>
                           <span className="font-mono font-tabular text-[11px] text-[#4B5563]">
                             [{q.marks} {q.marks === 1 ? 'mark' : 'marks'}
-                            {q.negativeMarks > 0 ? `, −${q.negativeMarks.toFixed(2)} neg` : ', no negative'}]
+                            {Math.abs(q.negativeMarks) > 0
+                              ? `, −${Math.abs(q.negativeMarks).toFixed(2)} neg`
+                              : ', no negative'}]
                           </span>
                         </div>
 
